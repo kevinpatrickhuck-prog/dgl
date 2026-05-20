@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DWI & Criminal Defense Blog | Knowledge Vault | Deandra Grant Law</title>
+<meta name="description" content="Texas DWI and criminal defense articles from the attorneys at Deandra Grant Law. Practical information on DWI charges, defenses, blood tests, ALR hearings, and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=Lato:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+	--dgl-teal:        #1a3566;
+	--dgl-teal-deep:   #122547;
+	--dgl-teal-darker: #0a1f3d;
+	--dgl-teal-tint:   #eaf0fa;
+	--dgl-yellow:      #cca878;
+	--dgl-yellow-rich: #b08e5e;
+	--dgl-ink:         #1a1a1a;
+	--dgl-ink-soft:    #3a3a3a;
+	--dgl-body:        #4a4a4a;
+	--dgl-gray:        #7a7a7a;
+	--dgl-white:       #ffffff;
+	--dgl-cream:       #fbf8f0;
+	--dgl-border:      #e8ddc5;
+	--dgl-border-soft: #f2e9d6;
+	--font-display: 'IBM Plex Serif', Georgia, serif;
+	--font-body:    'Lato', sans-serif;
+	--step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.1rem);
+	--step-1:  clamp(1.15rem, 1.1rem + 0.25vw, 1.3rem);
+	--step-3:  clamp(2rem, 1.8rem + 1vw, 2.75rem);
+	--step-4:  clamp(2.5rem, 2.1rem + 2vw, 4.25rem);
+	--wrap: 1280px;
+	--radius: 25px; --radius-lg: 35px; --radius-pill: 99px;
+	--space-md: 1.5rem; --space-lg: 2.5rem; --space-xl: 4rem; --space-2xl: 6rem;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); font-size: var(--step-0); line-height: 1.7; color: var(--dgl-body); background: var(--dgl-white); -webkit-font-smoothing: antialiased; }
+
+.btn { display: inline-block; padding: 0.85rem 1.75rem; border-radius: var(--radius-pill); font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: all 0.2s ease; border: none; cursor: pointer; }
+.btn--yellow { background: var(--dgl-yellow); color: var(--dgl-ink); }
+.btn--yellow:hover { background: var(--dgl-yellow-rich); transform: translateY(-1px); }
+.btn--outline-yellow { background: transparent; color: var(--dgl-yellow); border: 2px solid var(--dgl-yellow); padding: 0.85rem 1.75rem; }
+.btn--outline-yellow:hover { background: var(--dgl-yellow); color: var(--dgl-ink); }
+.btn--lg { padding: 1.1rem 2.25rem; font-size: 0.95rem; }
+
+.preview-note { background: var(--dgl-teal-darker); color: var(--dgl-white); padding: 1.5rem; text-align: center; font-size: 0.9rem; }
+.preview-note strong { color: var(--dgl-yellow); }
+
+.breadcrumbs { background: var(--dgl-white); border-bottom: 1px solid var(--dgl-border); padding: 1rem 0; }
+.breadcrumbs__wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-md); font-size: 0.85rem; }
+.breadcrumbs a { color: var(--dgl-teal); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--dgl-yellow); text-decoration-thickness: 2px; font-weight: 600; }
+.breadcrumbs__separator { margin: 0 0.5rem; color: var(--dgl-gray); }
+.breadcrumbs__current { color: var(--dgl-ink); font-weight: 600; }
+
+/* ---- HERO ---- */
+.blog-hero {
+	background: var(--dgl-teal-darker);
+	padding: var(--space-2xl) 0;
+	position: relative;
+	overflow: hidden;
+}
+.blog-hero::before {
+	content: ""; position: absolute;
+	top: -150px; right: -100px;
+	width: 600px; height: 600px;
+	background: radial-gradient(circle, rgba(204,168,120,0.1) 0%, transparent 65%);
+	pointer-events: none;
+}
+.blog-hero__wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-md); position: relative; z-index: 1; }
+.blog-hero__tag {
+	display: inline-flex; align-items: center; gap: 0.5rem;
+	font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+	color: var(--dgl-yellow); background: rgba(204,168,120,0.1); border: 1px solid rgba(204,168,120,0.28);
+	padding: 0.4rem 1rem; border-radius: var(--radius-pill); margin-bottom: 1.5rem;
+}
+.blog-hero__tag svg { width: 14px; height: 14px; stroke: var(--dgl-yellow); fill: none; stroke-width: 2; }
+.blog-hero__title { font-family: var(--font-display); font-size: var(--step-4); font-weight: 600; color: var(--dgl-white); line-height: 1.05; margin-bottom: 1.25rem; }
+.blog-hero__title em { font-style: italic; color: var(--dgl-yellow); }
+.blog-hero__lede { font-size: var(--step-1); color: rgba(255,255,255,0.85); line-height: 1.65; max-width: 600px; }
+
+/* ---- FEATURED POST ---- */
+.blog-featured {
+	background: var(--dgl-white);
+	padding: var(--space-2xl) 0 var(--space-lg);
+}
+.blog-featured__wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-md); }
+.blog-featured__label {
+	font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+	color: var(--dgl-teal); margin-bottom: 1.25rem; display: block;
+}
+.featured-post {
+	display: grid;
+	grid-template-columns: 1fr 420px;
+	gap: 0;
+	border: 1.5px solid var(--dgl-border);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	transition: box-shadow 0.25s ease;
+	text-decoration: none;
+	color: inherit;
+}
+.featured-post:hover { box-shadow: 0 16px 40px rgba(26,53,102,0.12); }
+@media (max-width: 900px) { .featured-post { grid-template-columns: 1fr; } }
+.featured-post__image {
+	background: linear-gradient(145deg, var(--dgl-teal) 0%, var(--dgl-teal-deep) 100%);
+	position: relative;
+	min-height: 360px;
+	display: flex; align-items: flex-end;
+	padding: 2rem;
+}
+.featured-post__image-placeholder {
+	position: absolute; inset: 0;
+	display: flex; align-items: center; justify-content: center;
+	font-size: 5rem; opacity: 0.12; user-select: none;
+}
+.featured-post__cat {
+	position: relative; z-index: 1;
+	display: inline-block; font-size: 0.65rem; font-weight: 700;
+	letter-spacing: 0.15em; text-transform: uppercase;
+	color: var(--dgl-yellow); background: rgba(204,168,120,0.2);
+	border: 1px solid rgba(204,168,120,0.35);
+	padding: 0.3rem 0.75rem; border-radius: var(--radius-pill);
+}
+.featured-post__body {
+	padding: 2.5rem;
+	background: var(--dgl-white);
+	display: flex; flex-direction: column;
+}
+.featured-post__meta {
+	display: flex; gap: 1rem; align-items: center;
+	font-size: 0.78rem; color: var(--dgl-gray);
+	margin-bottom: 1rem;
+}
+.featured-post__meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--dgl-border); }
+.featured-post__title {
+	font-family: var(--font-display);
+	font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+	font-weight: 600; color: var(--dgl-ink); line-height: 1.2;
+	margin-bottom: 1rem;
+	transition: color 0.2s ease;
+}
+.featured-post:hover .featured-post__title { color: var(--dgl-teal); }
+.featured-post__excerpt { font-size: 1rem; color: var(--dgl-body); line-height: 1.7; margin-bottom: 1.5rem; flex: 1; }
+.featured-post__author {
+	display: flex; align-items: center; gap: 0.85rem;
+	padding-top: 1.25rem; border-top: 1px solid var(--dgl-border-soft);
+	margin-top: auto;
+}
+.featured-post__avatar {
+	width: 40px; height: 40px; border-radius: 50%;
+	background: var(--dgl-teal); color: var(--dgl-yellow);
+	display: flex; align-items: center; justify-content: center;
+	font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+	flex-shrink: 0;
+}
+.featured-post__author-name { font-size: 0.88rem; font-weight: 700; color: var(--dgl-ink); }
+.featured-post__read-time { font-size: 0.75rem; color: var(--dgl-gray); }
+.featured-post__cta {
+	margin-top: 1.5rem;
+	display: inline-flex; align-items: center; gap: 0.5rem;
+	font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+	color: var(--dgl-teal); transition: gap 0.2s ease;
+}
+.featured-post:hover .featured-post__cta { gap: 0.85rem; }
+
+/* ---- FILTER BAR ---- */
+.blog-filters {
+	background: var(--dgl-white);
+	border-bottom: 1px solid var(--dgl-border);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+.blog-filters__wrap {
+	max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-md);
+	display: flex; align-items: center; gap: 1.5rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.blog-filters__wrap::-webkit-scrollbar { display: none; }
+.blog-filters__label {
+	font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+	color: var(--dgl-gray); white-space: nowrap; flex-shrink: 0; padding: 1.1rem 0;
+}
+.blog-filters__pills {
+	display: flex; gap: 0.5rem; align-items: center;
+	padding: 0.85rem 0; flex-wrap: nowrap;
+}
+.filter-pill {
+	display: inline-flex; align-items: center; gap: 0.4rem;
+	padding: 0.5rem 1.1rem;
+	border-radius: var(--radius-pill);
+	font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+	cursor: pointer; border: none; white-space: nowrap;
+	transition: all 0.2s ease;
+	background: var(--dgl-cream);
+	color: var(--dgl-ink-soft);
+	border: 1.5px solid var(--dgl-border);
+}
+.filter-pill:hover { border-color: var(--dgl-teal); color: var(--dgl-teal); }
+.filter-pill.is-active {
+	background: var(--dgl-teal); color: var(--dgl-white);
+	border-color: var(--dgl-teal);
+}
+.filter-pill__count {
+	font-size: 0.68rem; font-weight: 700;
+	background: rgba(255,255,255,0.25);
+	padding: 0.1rem 0.45rem; border-radius: var(--radius-pill);
+}
+.filter-pill:not(.is-active) .filter-pill__count { background: rgba(26,53,102,0.1); color: var(--dgl-teal); }
+
+/* ---- BLOG GRID ---- */
+.blog-grid-section {
+	background: var(--dgl-cream);
+	padding: var(--space-xl) 0 var(--space-2xl);
+}
+.blog-grid-section__wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-md); }
+
+.blog-results-bar {
+	display: flex; justify-content: space-between; align-items: center;
+	margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+}
+.blog-results-count { font-size: 0.85rem; color: var(--dgl-gray); }
+.blog-results-count strong { color: var(--dgl-ink); font-weight: 700; }
+
+.blog-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.5rem;
+}
+@media (max-width: 960px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .blog-grid { grid-template-columns: 1fr; } }
+
+.blog-card {
+	background: var(--dgl-white);
+	border: 1px solid var(--dgl-border);
+	border-radius: var(--radius);
+	overflow: hidden;
+	display: flex; flex-direction: column;
+	text-decoration: none; color: inherit;
+	transition: all 0.25s ease;
+}
+.blog-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 14px 32px rgba(26,53,102,0.1);
+	border-color: var(--dgl-teal);
+}
+.blog-card__thumb {
+	aspect-ratio: 16/9;
+	background: linear-gradient(145deg, var(--dgl-teal) 0%, var(--dgl-teal-deep) 100%);
+	position: relative;
+	overflow: hidden;
+}
+.blog-card__thumb-placeholder {
+	width: 100%; height: 100%;
+	display: flex; align-items: center; justify-content: center;
+	font-size: 2.5rem; opacity: 0.2;
+}
+.blog-card__cat {
+	position: absolute; top: 1rem; left: 1rem;
+	font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+	color: var(--dgl-yellow); background: rgba(10,31,61,0.75);
+	border: 1px solid rgba(204,168,120,0.3);
+	padding: 0.28rem 0.65rem; border-radius: var(--radius-pill);
+}
+.blog-card__body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.blog-card__meta {
+	display: flex; gap: 0.75rem; align-items: center;
+	font-size: 0.75rem; color: var(--dgl-gray); margin-bottom: 0.75rem;
+}
+.blog-card__meta-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--dgl-border); flex-shrink: 0; }
+.blog-card__title {
+	font-family: var(--font-display);
+	font-size: 1.15rem; font-weight: 600;
+	color: var(--dgl-ink); line-height: 1.3;
+	margin-bottom: 0.75rem;
+	transition: color 0.2s ease;
+}
+.blog-card:hover .blog-card__title { color: var(--dgl-teal); }
+.blog-card__excerpt { font-size: 0.88rem; color: var(--dgl-body); line-height: 1.6; flex: 1; margin-bottom: 1.25rem; }
+.blog-card__footer {
+	display: flex; justify-content: space-between; align-items: center;
+	padding-top: 1rem; border-top: 1px solid var(--dgl-border-soft);
+	margin-top: auto;
+}
+.blog-card__author { font-size: 0.78rem; font-weight: 600; color: var(--dgl-teal); }
+.blog-card__read-more {
+	font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+	color: var(--dgl-teal); display: flex; align-items: center; gap: 0.3rem;
+	transition: gap 0.2s ease;
+}
+.blog-card:hover .blog-card__read-more { gap: 0.55rem; }
+
+/* Empty state */
+.blog-empty {
+	grid-column: 1 / -1;
+	text-align: center;
+	padding: 5rem 2rem;
+	display: none;
+}
+.blog-empty__icon { font-size: 3rem; margin-bottom: 1rem; }
+.blog-empty__text { font-family: var(--font-display); font-size: 1.25rem; color: var(--dgl-gray); }
+
+/* Hidden cards */
+.blog-card[hidden] { display: none; }
+
+/* ---- CTA ---- */
+.blog-cta {
+	background: var(--dgl-teal-deep); color: var(--dgl-white);
+	padding: var(--space-2xl) 0;
+	position: relative; overflow: hidden;
+}
+.blog-cta::before {
+	content: ""; position: absolute; top: -200px; left: 10%;
+	width: 600px; height: 600px;
+	background: radial-gradient(circle, rgba(204,168,120,0.12) 0%, transparent 65%);
+	pointer-events: none;
+}
+.blog-cta__wrap {
+	max-width: 800px; margin: 0 auto; padding: 0 var(--space-md);
+	text-align: center; position: relative; z-index: 1;
+}
+.blog-cta__eyebrow { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dgl-yellow); margin-bottom: 1rem; }
+.blog-cta h2 { font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; line-height: 1.15; color: var(--dgl-white); margin-bottom: 1.25rem; }
+.blog-cta h2 em { font-style: italic; color: var(--dgl-yellow); }
+.blog-cta p { font-size: var(--step-1); color: rgba(255,255,255,0.88); line-height: 1.65; margin-bottom: 2rem; }
+.blog-cta__buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<div class="preview-note"><strong>Blog Hub — Knowledge Vault.</strong> Working JS category filters, sticky filter bar, featured post hero, card grid with show/hide, empty state.</div>
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+	<div class="breadcrumbs__wrap">
+		<a href="/">Home</a>
+		<span class="breadcrumbs__separator">&raquo;</span>
+		<span class="breadcrumbs__current" aria-current="page">Knowledge Vault Blog</span>
+	</div>
+</nav>
+
+<!-- HERO -->
+<section class="blog-hero">
+	<div class="blog-hero__wrap">
+		<span class="blog-hero__tag">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+			Texas DWI &amp; Criminal Defense
+		</span>
+		<h1 class="blog-hero__title">The <em>Knowledge Vault</em></h1>
+		<p class="blog-hero__lede">Practical articles on Texas DWI law, criminal defense strategy, blood and breath tests, ALR hearings, and what actually happens at every stage of your case. Written by the attorneys who try these cases.</p>
+	</div>
+</section>
+
+<!-- FEATURED POST -->
+<section class="blog-featured">
+	<div class="blog-featured__wrap">
+		<span class="blog-featured__label">Featured Article</span>
+		<a href="/blog/three-strikes-when-a-texas-dwi-becomes-a-felony/" class="featured-post" data-cat="felony-dwi">
+			<div class="featured-post__image">
+				<div class="featured-post__image-placeholder" aria-hidden="true">⚖️</div>
+				<span class="featured-post__cat">Felony DWI</span>
+			</div>
+			<div class="featured-post__body">
+				<div class="featured-post__meta">
+					<span>May 12, 2026</span>
+					<span class="featured-post__meta-dot"></span>
+					<span>6 min read</span>
+				</div>
+				<h2 class="featured-post__title">Three Strikes: When a Texas DWI Becomes a Felony</h2>
+				<p class="featured-post__excerpt">Most Texans don't realize how quickly a third DWI escalates from misdemeanor jail time to multi-year prison sentences. Here's exactly how it works under Texas Penal Code &sect;49.09, what "prior conviction" means, and how the enhancement can sometimes be challenged.</p>
+				<div class="featured-post__author">
+					<div class="featured-post__avatar" aria-hidden="true">DG</div>
+					<div>
+						<p class="featured-post__author-name">Deandra M. Grant</p>
+						<p class="featured-post__read-time">6 min read</p>
+					</div>
+				</div>
+				<span class="featured-post__cta">Read Article &rarr;</span>
+			</div>
+		</a>
+	</div>
+</section>
+
+<!-- STICKY FILTER BAR -->
+<div class="blog-filters" role="navigation" aria-label="Filter articles by category">
+	<div class="blog-filters__wrap">
+		<span class="blog-filters__label">Filter:</span>
+		<div class="blog-filters__pills" role="list">
+			<button class="filter-pill is-active" data-filter="all" role="listitem">
+				All Articles <span class="filter-pill__count">12</span>
+			</button>
+			<button class="filter-pill" data-filter="dwi-defense" role="listitem">
+				DWI Defense <span class="filter-pill__count">4</span>
+			</button>
+			<button class="filter-pill" data-filter="felony-dwi" role="listitem">
+				Felony DWI <span class="filter-pill__count">2</span>
+			</button>
+			<button class="filter-pill" data-filter="blood-breath" role="listitem">
+				Blood &amp; Breath Tests <span class="filter-pill__count">3</span>
+			</button>
+			<button class="filter-pill" data-filter="alr-license" role="listitem">
+				ALR &amp; License <span class="filter-pill__count">2</span>
+			</button>
+			<button class="filter-pill" data-filter="criminal-defense" role="listitem">
+				Criminal Defense <span class="filter-pill__count">1</span>
+			</button>
+		</div>
+	</div>
+</div>
+
+<!-- BLOG GRID -->
+<section class="blog-grid-section">
+	<div class="blog-grid-section__wrap">
+
+		<div class="blog-results-bar">
+			<p class="blog-results-count">Showing <strong id="results-count">12</strong> articles</p>
+		</div>
+
+		<div class="blog-grid" id="blog-grid" role="list">
+
+			<a href="/blog/how-to-challenge-a-blood-test-in-texas/" class="blog-card" data-cat="blood-breath" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">🧪</div>
+					<span class="blog-card__cat">Blood &amp; Breath Tests</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Apr 28, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>8 min</span>
+					</div>
+					<h3 class="blog-card__title">How to Challenge a Blood Test in a Texas DWI Case</h3>
+					<p class="blog-card__excerpt">A blood test result is not the end of your case. Chain of custody failures, lab errors, and improper draw procedures can all be attacked. Here's what our forensic Lawyer-Scientist looks for first.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Deandra M. Grant</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/alr-hearing-15-day-deadline/" class="blog-card" data-cat="alr-license" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">📅</div>
+					<span class="blog-card__cat">ALR &amp; License</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Apr 14, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>5 min</span>
+					</div>
+					<h3 class="blog-card__title">The 15-Day ALR Deadline: What Happens If You Miss It</h3>
+					<p class="blog-card__excerpt">You have exactly 15 days from the date of your DWI arrest to request an ALR hearing and fight your license suspension. Miss it and your license is automatically suspended. No exceptions.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Deandra M. Grant</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/three-strikes-when-a-texas-dwi-becomes-a-felony/" class="blog-card" data-cat="felony-dwi" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">⚖️</div>
+					<span class="blog-card__cat">Felony DWI</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>May 12, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>6 min</span>
+					</div>
+					<h3 class="blog-card__title">Three Strikes: When a Texas DWI Becomes a Felony</h3>
+					<p class="blog-card__excerpt">Most Texans don't realize how quickly a third DWI escalates from misdemeanor jail time to multi-year prison sentences. Here's how enhancement works under Texas Penal Code &sect;49.09.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Deandra M. Grant</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/field-sobriety-tests-what-they-actually-prove/" class="blog-card" data-cat="dwi-defense" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">🚶</div>
+					<span class="blog-card__cat">DWI Defense</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Mar 31, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>7 min</span>
+					</div>
+					<h3 class="blog-card__title">Field Sobriety Tests: What They Actually Prove (and What They Don't)</h3>
+					<p class="blog-card__excerpt">The HGN, walk-and-turn, and one-leg stand tests are presented in court as scientific evidence. But their accuracy rates and the conditions required for valid administration are rarely disclosed to juries.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Douglas E. Huff</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/intoxalyzer-9000-accuracy-problems/" class="blog-card" data-cat="blood-breath" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">💨</div>
+					<span class="blog-card__cat">Blood &amp; Breath Tests</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Mar 18, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>9 min</span>
+					</div>
+					<h3 class="blog-card__title">Intoxilyzer 9000: Known Accuracy Problems Texas Defense Attorneys Exploit</h3>
+					<p class="blog-card__excerpt">The Intoxilyzer 9000 is the breath testing device used statewide in Texas. It has documented issues with partition ratio assumptions, mouth alcohol contamination, and GERD interference that rarely make it into the prosecution's presentation.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Deandra M. Grant</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/dwi-with-child-passenger-texas/" class="blog-card" data-cat="dwi-defense" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">👶</div>
+					<span class="blog-card__cat">DWI Defense</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Mar 5, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>5 min</span>
+					</div>
+					<h3 class="blog-card__title">DWI with a Child Passenger in Texas: The Charge Nobody Prepares For</h3>
+					<p class="blog-card__excerpt">A DWI with a child passenger under 15 in the vehicle is automatically a State Jail Felony in Texas, regardless of your BAC, prior record, or the distance you traveled. Here's what that means for your defense.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Jada Fairley</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/occupational-license-after-dwi-texas/" class="blog-card" data-cat="alr-license" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">🚗</div>
+					<span class="blog-card__cat">ALR &amp; License</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Feb 19, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>6 min</span>
+					</div>
+					<h3 class="blog-card__title">How to Get an Occupational Driver's License After a Texas DWI Suspension</h3>
+					<p class="blog-card__excerpt">Losing your license doesn't mean losing the ability to drive to work, school, or essential activities. An occupational driver's license (ODL) lets you keep driving under a court-restricted schedule while your case is pending.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Kevin Sheneberger</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/motion-to-suppress-dwi-texas/" class="blog-card" data-cat="dwi-defense" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">📋</div>
+					<span class="blog-card__cat">DWI Defense</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Feb 3, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>7 min</span>
+					</div>
+					<h3 class="blog-card__title">What Is a Motion to Suppress and Why It's the Most Powerful Tool in DWI Defense</h3>
+					<p class="blog-card__excerpt">If the traffic stop that led to your DWI arrest lacked reasonable suspicion, every piece of evidence gathered after that stop can be excluded. No evidence means no case. Here's how suppression motions work.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Douglas E. Huff</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/blood-test-chain-of-custody-texas/" class="blog-card" data-cat="blood-breath" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">🔬</div>
+					<span class="blog-card__cat">Blood &amp; Breath Tests</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Jan 22, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>8 min</span>
+					</div>
+					<h3 class="blog-card__title">Chain of Custody in Texas DWI Blood Cases: Where Labs Get It Wrong</h3>
+					<p class="blog-card__excerpt">A blood sample that passes through six hands before reaching a courtroom creates six opportunities for contamination, mislabeling, or improper storage. Chain of custody failures get evidence suppressed regularly.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Deandra M. Grant</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/intoxication-assault-versus-dwi-texas/" class="blog-card" data-cat="felony-dwi" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">🚨</div>
+					<span class="blog-card__cat">Felony DWI</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Jan 8, 2026</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>6 min</span>
+					</div>
+					<h3 class="blog-card__title">Intoxication Assault vs. DWI: How One Collision Changes Everything</h3>
+					<p class="blog-card__excerpt">The moment someone is injured in an accident and alcohol is alleged, you're no longer looking at a DWI misdemeanor. Intoxication assault is a third-degree felony carrying 2&ndash;10 years in prison.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Douglas E. Huff</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/dwi-first-offense-texas-penalties/" class="blog-card" data-cat="dwi-defense" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">📖</div>
+					<span class="blog-card__cat">DWI Defense</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Dec 15, 2025</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>5 min</span>
+					</div>
+					<h3 class="blog-card__title">Texas DWI First Offense: Every Penalty You're Actually Facing</h3>
+					<p class="blog-card__excerpt">Fines, jail time, license suspension, surcharges, ignition interlock, and the long-term record consequences the booking sheet doesn't list. Here's the complete picture of what a first-offense DWI costs in Texas.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Jada Fairley</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<a href="/blog/assault-family-violence-texas-defense/" class="blog-card" data-cat="criminal-defense" role="listitem">
+				<div class="blog-card__thumb">
+					<div class="blog-card__thumb-placeholder" aria-hidden="true">🏛️</div>
+					<span class="blog-card__cat">Criminal Defense</span>
+				</div>
+				<div class="blog-card__body">
+					<div class="blog-card__meta">
+						<span>Nov 30, 2025</span>
+						<span class="blog-card__meta-sep"></span>
+						<span>7 min</span>
+					</div>
+					<h3 class="blog-card__title">Assault Family Violence in Texas: What a "Family Violence" Finding Follows You Forever</h3>
+					<p class="blog-card__excerpt">A family violence finding in Texas is not just a conviction notation. It affects firearm rights under federal law, future prosecution, and custody proceedings. Here's why fighting it from the start matters.</p>
+					<div class="blog-card__footer">
+						<span class="blog-card__author">Douglas E. Huff</span>
+						<span class="blog-card__read-more">Read &rarr;</span>
+					</div>
+				</div>
+			</a>
+
+			<!-- Empty state (shown when no results match filter) -->
+			<div class="blog-empty" id="blog-empty" aria-live="polite">
+				<div class="blog-empty__icon">📭</div>
+				<p class="blog-empty__text">No articles in this category yet.</p>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- CTA -->
+<section class="blog-cta">
+	<div class="blog-cta__wrap">
+		<span class="blog-cta__eyebrow">Questions About Your Case?</span>
+		<h2>Reading About It Is a Start.<br><em>Calling Us Is the Next Step.</em></h2>
+		<p>The articles here explain Texas DWI law in general. Your case has specific facts, specific courts, and specific deadlines. Let's talk about yours.</p>
+		<div class="blog-cta__buttons">
+			<a href="/schedule-an-appointment/" class="btn btn--yellow btn--lg">Free Case Evaluation</a>
+			<a href="tel:+12142257117" class="btn btn--outline-yellow btn--lg">Call (214) 225-7117</a>
+		</div>
+	</div>
+</section>
+
+<script>
+(function () {
+	'use strict';
+
+	var pills    = document.querySelectorAll('.filter-pill');
+	var cards    = document.querySelectorAll('.blog-card');
+	var countEl  = document.getElementById('results-count');
+	var emptyEl  = document.getElementById('blog-empty');
+
+	function setFilter(filter) {
+		// Update pill active state
+		pills.forEach(function (p) {
+			p.classList.toggle('is-active', p.dataset.filter === filter);
+			p.setAttribute('aria-pressed', p.dataset.filter === filter ? 'true' : 'false');
+		});
+
+		var visible = 0;
+		cards.forEach(function (card) {
+			var match = filter === 'all' || card.dataset.cat === filter;
+			if (match) {
+				card.removeAttribute('hidden');
+				visible++;
+			} else {
+				card.setAttribute('hidden', '');
+			}
+		});
+
+		countEl.textContent = visible;
+
+		// Show empty state if nothing visible
+		if (visible === 0) {
+			emptyEl.style.display = 'block';
+		} else {
+			emptyEl.style.display = 'none';
+		}
+	}
+
+	pills.forEach(function (pill) {
+		pill.setAttribute('aria-pressed', pill.classList.contains('is-active') ? 'true' : 'false');
+		pill.addEventListener('click', function () {
+			setFilter(this.dataset.filter);
+		});
+	});
+
+	// Smooth scroll helper
+	document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+		a.addEventListener('click', function (e) {
+			var t = document.querySelector(this.getAttribute('href'));
+			if (!t) return;
+			e.preventDefault();
+			t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		});
+	});
+}());
+</script>
+</body>
+</html>
