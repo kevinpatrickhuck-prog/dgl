@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deandra Grant Law — The Resource Library</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────────────────
+   DGL Tokens
+   ───────────────────────────────────────────────────────── */
+:root {
+	--dgl-teal:        #1a3566;
+	--dgl-teal-deep:   #122547;
+	--dgl-teal-darker: #0a1f3d;
+	--dgl-teal-tint:   #eaf0fa;
+
+	--dgl-yellow:      #cca878;
+	--dgl-yellow-rich: #b08e5e;
+	--dgl-yellow-light:#e0c290;
+
+	--dgl-ink:         #1a1a1a;
+	--dgl-ink-soft:    #3a3a3a;
+	--dgl-body:        #4a4a4a;
+	--dgl-gray:        #7a7a7a;
+	--dgl-white:       #ffffff;
+	--dgl-cream:       #fbf8f0;
+	--dgl-border:      #e8ddc5;
+	--dgl-border-soft: #f2e9d6;
+
+	--font-display: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+	--font-body:    'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+	--step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+	--step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.1rem);
+	--step-1:  clamp(1.15rem, 1.1rem + 0.25vw, 1.3rem);
+	--step-2:  clamp(1.5rem, 1.4rem + 0.5vw, 1.85rem);
+	--step-3:  clamp(2rem, 1.8rem + 1vw, 2.75rem);
+	--step-4:  clamp(2.5rem, 2.1rem + 2vw, 4.25rem);
+
+	--dgl-red:         #1a3566;
+	--dgl-red-hover:   #122547;
+
+	--wrap: 1280px;
+
+	--radius:      20px;
+	--radius-lg:   35px;
+	--radius-pill: 99px;
+
+	--space-md:  1.5rem;
+	--space-xl:  4rem;
+	--space-2xl: 6rem;
+}
+
+* { box-sizing: border-box; }
+html, body {
+	margin: 0; padding: 0;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: 1.7;
+	color: var(--dgl-body);
+	background: var(--dgl-white);
+	-webkit-font-smoothing: antialiased;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   SHARED SECTION HEADER STYLES
+   ============================================================ */
+.section-eyebrow {
+	display: block;
+	font-size: 0.75rem; font-weight: 700;
+	letter-spacing: 0.2em; text-transform: uppercase;
+	color: var(--dgl-red);
+	margin-bottom: 0.75rem;
+}
+.section-eyebrow--light { color: var(--dgl-yellow); }
+.section-heading {
+	font-family: var(--font-display);
+	font-size: var(--step-3);
+	font-weight: 600;
+	color: var(--dgl-ink);
+	line-height: 1.2;
+	margin: 0 0 0.75rem;
+	position: relative;
+}
+.section-heading--light { color: var(--dgl-white); }
+.section-heading::after {
+	content: "";
+	display: block;
+	width: 60px; height: 4px;
+	background: var(--dgl-yellow);
+	border-radius: 2px;
+	margin-top: 0.75rem;
+}
+.section-intro {
+	font-size: var(--step-1);
+	color: var(--dgl-body);
+	max-width: 720px;
+	margin: 0 0 2.5rem;
+	line-height: 1.7;
+}
+.section-intro--light { color: rgba(255, 255, 255, 0.88); }
+
+/* ============================================================
+   SHARED BUTTON STYLES
+   ============================================================ */
+.btn {
+	display: inline-block;
+	padding: 0.85rem 1.75rem;
+	border-radius: var(--radius-pill);
+	font-family: var(--font-body);
+	font-weight: 700;
+	font-size: 0.85rem;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: all 0.2s ease;
+	border: none;
+	cursor: pointer;
+}
+.btn--yellow { background: var(--dgl-yellow); color: var(--dgl-ink); }
+.btn--yellow:hover { background: var(--dgl-yellow-rich); transform: translateY(-1px); }
+
+/* ============================================================
+   RESOURCES
+   ============================================================ */
+.resources-section {
+	background: var(--dgl-teal);
+	color: var(--dgl-white);
+	padding: var(--space-2xl) 0;
+	position: relative;
+	overflow: hidden;
+}
+.resources-section::before {
+	content: "";
+	position: absolute;
+	top: -100px; left: -100px;
+	width: 400px; height: 400px;
+	background: radial-gradient(circle, rgba(204,168,120,0.12) 0%, transparent 70%);
+}
+.resources-section::after {
+	content: "";
+	position: absolute;
+	bottom: -150px; right: -100px;
+	width: 500px; height: 500px;
+	background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+}
+.resources-section__wrap {
+	max-width: var(--wrap);
+	margin: 0 auto;
+	padding: 0 var(--space-md);
+	position: relative;
+	z-index: 1;
+}
+.resources-section__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	margin-bottom: 3rem;
+	gap: 2rem;
+	flex-wrap: wrap;
+}
+.resources-section__header-text { flex: 1; min-width: 280px; }
+.resources-section__header-cta { flex-shrink: 0; }
+
+.resources-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.25rem;
+}
+@media (max-width: 900px) {
+	.resources-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+	.resources-grid { grid-template-columns: 1fr; }
+}
+
+.resource {
+	background: rgba(255,255,255,0.06);
+	border: 1px solid rgba(255,255,255,0.1);
+	border-radius: var(--radius);
+	overflow: hidden;
+	text-decoration: none;
+	color: inherit;
+	display: flex; flex-direction: column;
+	transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+.resource:hover {
+	transform: translateY(-3px);
+	background: rgba(255,255,255,0.1);
+	border-color: rgba(204,168,120,0.5);
+}
+.resource:hover .resource__thumb img { transform: scale(1.06); }
+.resource:hover .resource__badge { background: var(--dgl-yellow-light); }
+.resource:hover .resource__cta-arrow { transform: translateX(4px); }
+
+.resource__thumb {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background: var(--dgl-teal-deep);
+	overflow: hidden;
+}
+.resource__thumb img {
+	width: 100%; height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.5s ease;
+}
+.resource__thumb::after {
+	content: "";
+	position: absolute; inset: 0;
+	background: linear-gradient(180deg, rgba(10,31,61,0) 40%, rgba(10,31,61,0.7) 100%);
+	z-index: 1;
+}
+.resource__badge {
+	position: absolute;
+	top: 0.85rem; left: 0.85rem;
+	background: var(--dgl-yellow);
+	color: var(--dgl-ink);
+	font-size: 0.68rem; font-weight: 800;
+	letter-spacing: 0.12em; text-transform: uppercase;
+	padding: 0.4rem 0.85rem;
+	border-radius: var(--radius-pill);
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	transition: background 0.25s ease;
+}
+.resource__badge svg {
+	width: 12px; height: 12px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.5;
+}
+
+.resource__body {
+	padding: 1.1rem 1.25rem 1.25rem;
+	display: flex; flex-direction: column;
+	flex: 1;
+}
+.resource__tag {
+	display: inline-block;
+	background: rgba(204,168,120,0.18);
+	color: var(--dgl-yellow);
+	font-size: 0.65rem; font-weight: 700;
+	letter-spacing: 0.1em; text-transform: uppercase;
+	padding: 0.25rem 0.6rem;
+	border-radius: var(--radius-pill);
+	margin-bottom: 0.6rem;
+	align-self: flex-start;
+}
+.resource__title {
+	font-family: var(--font-display);
+	font-size: 1.05rem; font-weight: 500;
+	color: var(--dgl-white);
+	line-height: 1.35;
+	margin-bottom: 0.5rem;
+}
+.resource__desc {
+	font-size: 0.85rem;
+	color: rgba(255,255,255,0.7);
+	line-height: 1.55;
+	margin: 0 0 0.9rem;
+	flex: 1;
+}
+.resource__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--dgl-yellow);
+	margin-top: auto;
+}
+.resource__cta-arrow {
+	display: inline-flex;
+	color: var(--dgl-yellow);
+	font-size: 1rem;
+	transition: transform 0.2s ease;
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ RESOURCES ════════════════ -->
+<section class="resources-section" id="resources" aria-labelledby="resources-heading">
+	<div class="resources-section__wrap">
+		<div class="resources-section__header">
+			<div class="resources-section__header-text">
+				<span class="section-eyebrow section-eyebrow--light">Free Tools &amp; Insights</span>
+				<h2 id="resources-heading" class="section-heading section-heading--light">The Resource Library</h2>
+				<p class="section-intro section-intro--light" style="margin-bottom: 0;">Articles, videos, books, press coverage, and the rehab directory we share with every client. The same materials we use to brief our own cases.</p>
+			</div>
+			<div class="resources-section__header-cta">
+				<a href="/resources/" class="btn btn--yellow">Explore All Resources &rarr;</a>
+			</div>
+		</div>
+
+		<div class="resources-grid">
+
+			<!-- Knowledge Vault Blog -->
+			<a href="/blog/" class="resource">
+				<div class="resource__thumb">
+					<img src="https://www.texasdwisite.com/wp-content/uploads/2023/08/Knowledge-Vault-Blog.jpg" alt="" loading="lazy">
+					<span class="resource__badge">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+						Blog
+					</span>
+				</div>
+				<div class="resource__body">
+					<h3 class="resource__title">Knowledge Vault Blog</h3>
+					<p class="resource__desc">Hundreds of long-form articles on Texas DWI, criminal, and federal defense &mdash; plain-English breakdowns of the science, statutes, and strategy that decide cases.</p>
+					<span class="resource__cta">
+						Browse the Vault
+						<span class="resource__cta-arrow">&rarr;</span>
+					</span>
+				</div>
+			</a>
+
+			<!-- Video Library -->
+			<a href="/video-library/" class="resource">
+				<div class="resource__thumb">
+					<img src="https://www.texasdwisite.com/wp-content/uploads/2025/12/Wine-ing-About-the-Law-Video-Library.jpg" alt="" loading="lazy">
+					<span class="resource__badge">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+						Video
+					</span>
+				</div>
+				<div class="resource__body">
+					<h3 class="resource__title">Video Library</h3>
+					<p class="resource__desc">Short, watchable explainers on stops, tests, and your rights &mdash; the questions clients ask most, answered on camera.</p>
+					<span class="resource__cta">
+						Watch Now
+						<span class="resource__cta-arrow">&rarr;</span>
+					</span>
+				</div>
+			</a>
+
+			<!-- In the News -->
+			<a href="/in-the-news/" class="resource">
+				<div class="resource__thumb">
+					<img src="https://www.texasdwisite.com/wp-content/uploads/2024/06/In-The-News.jpg" alt="" loading="lazy">
+					<span class="resource__badge">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6z"></path></svg>
+						Press
+					</span>
+				</div>
+				<div class="resource__body">
+					<h3 class="resource__title">In the News</h3>
+					<p class="resource__desc">Where our attorneys are quoted on Texas DWI law and high-profile cases &mdash; TV, print, and national outlets.</p>
+					<span class="resource__cta">
+						Read Coverage
+						<span class="resource__cta-arrow">&rarr;</span>
+					</span>
+				</div>
+			</a>
+
+			<!-- Books & Guides -->
+			<a href="/bookstore/" class="resource">
+				<div class="resource__thumb">
+					<img src="https://www.texasdwisite.com/wp-content/uploads/2024/06/Deandra-Grant-Law-Bookstore-1.jpg" alt="" loading="lazy">
+					<span class="resource__badge">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+						Books
+					</span>
+				</div>
+				<div class="resource__body">
+					<h3 class="resource__title">Books &amp; Guides</h3>
+					<p class="resource__desc">Published guides from our attorneys, including the Texas DWI defense handbook &mdash; the same playbook we build cases from.</p>
+					<span class="resource__cta">
+						Browse
+						<span class="resource__cta-arrow">&rarr;</span>
+					</span>
+				</div>
+			</a>
+
+			<!-- Rehab Directory -->
+			<a href="/rehabilitation-centers-guide/" class="resource">
+				<div class="resource__thumb">
+					<img src="https://www.texasdwisite.com/wp-content/uploads/2026/02/Rehab.png" alt="" loading="lazy">
+					<span class="resource__badge">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3"></circle><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8z"></path></svg>
+						Directory
+					</span>
+				</div>
+				<div class="resource__body">
+					<h3 class="resource__title">Rehab Centers Directory</h3>
+					<p class="resource__desc">A curated, statewide list of treatment and evaluation programs &mdash; helpful for sentencing, compliance, or a fresh start.</p>
+					<span class="resource__cta">
+						Find a Program
+						<span class="resource__cta-arrow">&rarr;</span>
+					</span>
+				</div>
+			</a>
+
+			<!-- Texas DWI Manual -->
+			<a href="/texas-dwi-defense-manual/" class="resource">
+				<div class="resource__thumb">
+					<img src="https://www.texasdwisite.com/wp-content/uploads/2024/06/Deandra-Grant-Law-Bookstore-1.jpg" alt="" loading="lazy">
+					<span class="resource__badge">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+						Manual
+					</span>
+				</div>
+				<div class="resource__body">
+					<h3 class="resource__title">Texas DWI Defense Manual</h3>
+					<p class="resource__desc">Our attorneys' comprehensive guide to Texas DWI law &mdash; the science, the testing, and the defenses, written for lawyers and clients alike.</p>
+					<span class="resource__cta">
+						Read the Manual
+						<span class="resource__cta-arrow">&rarr;</span>
+					</span>
+				</div>
+			</a>
+
+		</div>
+	</div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deandra Grant Law — Hero</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────────────────
+   DGL Tokens — match dgl-main.css
+   ───────────────────────────────────────────────────────── */
+:root {
+	--dgl-teal:        #1a3566;
+	--dgl-teal-deep:   #122547;
+	--dgl-teal-darker: #0a1f3d;
+	--dgl-teal-tint:   #eaf0fa;
+
+	--dgl-yellow:      #cca878;
+	--dgl-yellow-rich: #b08e5e;
+	--dgl-yellow-light:#e0c290;
+
+	--dgl-ink:         #1a1a1a;
+	--dgl-ink-soft:    #3a3a3a;
+	--dgl-body:        #4a4a4a;
+	--dgl-gray:        #7a7a7a;
+	--dgl-white:       #ffffff;
+	--dgl-cream:       #fbf8f0;
+	--dgl-border:      #e8ddc5;
+	--dgl-border-soft: #f2e9d6;
+
+	--font-display: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+	--font-body:    'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+	--step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+	--step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.1rem);
+	--step-1:  clamp(1.15rem, 1.1rem + 0.25vw, 1.3rem);
+	--step-2:  clamp(1.5rem, 1.4rem + 0.5vw, 1.85rem);
+	--step-3:  clamp(2rem, 1.8rem + 1vw, 2.75rem);
+	--step-4:  clamp(2.5rem, 2.1rem + 2vw, 4.25rem);
+
+	--dgl-red:         #1a3566;
+	--dgl-red-hover:   #122547;
+	--dgl-peach:       #f7f0e4;
+
+	--wrap: 1280px;
+
+	--radius:      20px;
+	--radius-lg:   35px;
+	--radius-pill: 99px;
+
+	--space-sm: 1rem;
+	--space-md: 1.5rem;
+	--space-lg: 2.5rem;
+	--space-xl: 4rem;
+	--space-2xl: 6rem;
+}
+
+* { box-sizing: border-box; }
+html, body {
+	margin: 0; padding: 0;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: 1.7;
+	color: var(--dgl-body);
+	background: var(--dgl-white);
+	-webkit-font-smoothing: antialiased;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.dgl-hero {
+	position: relative;
+	min-height: 100vh;
+	min-height: 100svh;
+	display: grid;
+	grid-template-rows: 1fr;
+	align-items: start;
+	justify-items: center;
+	overflow: hidden;
+	color: #fff;
+	isolation: isolate;
+	background: var(--dgl-teal-darker);
+}
+
+.dgl-hero__media {
+	position: absolute; inset: 0;
+	z-index: 0;
+}
+.dgl-hero__media video,
+.dgl-hero__media img {
+	width: 100%; height: 100%;
+	object-fit: cover;
+	object-position: center 30%;
+}
+
+.dgl-hero__overlay {
+	position: absolute; inset: 0;
+	z-index: 1;
+	background:
+		linear-gradient(
+			180deg,
+			rgba(0, 0, 0, 0.82) 0%,
+			rgba(0, 0, 0, 0.65) 35%,
+			rgba(0, 0, 0, 0.72) 70%,
+			rgba(0, 0, 0, 0.92) 100%
+		);
+}
+
+.dgl-hero__inner {
+	position: relative;
+	z-index: 3;
+	max-width: 1100px;
+	width: 100%;
+	margin: 0 auto;
+	padding: 4.5rem 2rem 5rem;
+	text-align: center;
+}
+
+.dgl-hero__eyebrow {
+	display: inline-flex; align-items: center; gap: 0.6rem;
+	font-family: var(--font-body);
+	font-size: 0.72rem; font-weight: 700;
+	letter-spacing: 0.28em; text-transform: uppercase;
+	color: var(--dgl-yellow);
+	background: rgba(255,255,255,0.06);
+	border: 1px solid rgba(204, 168, 120, 0.35);
+	padding: 0.55rem 1.1rem;
+	border-radius: 99px;
+	margin-bottom: 2rem;
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+}
+.dgl-hero__eyebrow::before {
+	content: "";
+	width: 6px; height: 6px;
+	border-radius: 50%;
+	background: var(--dgl-yellow);
+	box-shadow: 0 0 0 4px rgba(204, 168, 120, 0.18);
+}
+
+/* H1 — confident, balanced, wraps naturally */
+.dgl-hero__title {
+	font-family: var(--font-display);
+	font-weight: 500;
+	font-size: clamp(2.25rem, 6vw, 5.25rem);
+	line-height: 1.04;
+	letter-spacing: -0.025em;
+	color: #fff;
+	margin: 0 0 1.5rem;
+	text-wrap: balance;
+}
+.dgl-hero__title em {
+	font-style: italic;
+	font-weight: 500;
+	color: var(--dgl-yellow-light);
+	display: block;
+}
+
+.dgl-hero__subtitle {
+	font-family: var(--font-body);
+	font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+	line-height: 1.65;
+	color: rgba(255,255,255,0.85);
+	max-width: 620px;
+	margin: 0 auto 3rem;
+	font-weight: 400;
+}
+
+.dgl-hero__ctas {
+	display: inline-flex; gap: 0.9rem;
+	flex-wrap: wrap; justify-content: center;
+}
+.dgl-hero__btn {
+	display: inline-flex; align-items: center; gap: 0.7rem;
+	padding: 1.1rem 2.2rem;
+	font-size: 0.82rem; font-weight: 700;
+	letter-spacing: 0.12em; text-transform: uppercase;
+	transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+	border: 1px solid transparent;
+	border-radius: 4px;
+}
+.dgl-hero__btn--primary {
+	background: var(--dgl-yellow);
+	color: var(--dgl-teal-darker);
+	box-shadow: 0 10px 26px rgba(204, 168, 120, 0.25);
+}
+.dgl-hero__btn--primary:hover {
+	background: var(--dgl-yellow-light);
+	transform: translateY(-2px);
+	box-shadow: 0 14px 32px rgba(204, 168, 120, 0.35);
+}
+.dgl-hero__btn--ghost {
+	background: rgba(255,255,255,0.06);
+	color: #fff;
+	border-color: rgba(255,255,255,0.4);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+}
+.dgl-hero__btn--ghost:hover {
+	border-color: #fff;
+	background: rgba(255,255,255,0.14);
+}
+.dgl-hero__btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* Trust strip */
+.dgl-hero__creds {
+	margin-top: 2.5rem;
+	padding-top: 2rem;
+	border-top: 1px solid rgba(255,255,255,0.12);
+	display: flex; flex-wrap: wrap;
+	justify-content: center;
+	gap: 1.5rem 3.5rem;
+	color: rgba(255,255,255,0.7);
+	font-size: 0.72rem; font-weight: 600;
+	letter-spacing: 0.22em; text-transform: uppercase;
+}
+.dgl-hero__creds span {
+	display: inline-flex; align-items: center;
+	position: relative;
+}
+.dgl-hero__creds span + span::before {
+	content: "";
+	position: absolute;
+	left: -1.75rem; top: 50%;
+	width: 4px; height: 4px;
+	background: var(--dgl-yellow);
+	transform: translateY(-50%) rotate(45deg);
+	opacity: 0.7;
+}
+
+.dgl-hero__scroll {
+	position: absolute;
+	left: 50%; bottom: 1.5rem;
+	transform: translateX(-50%);
+	z-index: 3;
+	color: rgba(255,255,255,0.55);
+	font-size: 0.62rem;
+	letter-spacing: 0.3em; text-transform: uppercase;
+	font-weight: 600;
+	display: inline-flex; flex-direction: column;
+	align-items: center; gap: 0.55rem;
+	transition: color 0.2s ease;
+}
+.dgl-hero__scroll:hover { color: rgba(255,255,255,0.85); }
+.dgl-hero__scroll-line {
+	width: 1px; height: 32px;
+	background: linear-gradient(to bottom, var(--dgl-yellow), transparent);
+	animation: dgl-scroll-pulse 2.4s ease-in-out infinite;
+}
+@keyframes dgl-scroll-pulse {
+	0%, 100% { transform: scaleY(1); transform-origin: top; opacity: 0.7; }
+	50% { transform: scaleY(0.4); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+	.dgl-hero__inner { padding: 4rem 1.5rem 5rem; }
+	.dgl-hero__eyebrow {
+		font-size: 0.62rem; letter-spacing: 0.22em;
+		padding: 0.45rem 0.9rem; margin-bottom: 1.5rem;
+	}
+	.dgl-hero__title { font-size: clamp(1.85rem, 8vw, 2.8rem); }
+	.dgl-hero__subtitle { margin-bottom: 2.25rem; font-size: 1rem; }
+	.dgl-hero__btn { padding: 0.95rem 1.5rem; font-size: 0.75rem; }
+	.dgl-hero__ctas { flex-direction: column; width: 100%; gap: 0.6rem; }
+	.dgl-hero__btn { width: 100%; justify-content: center; }
+	.dgl-hero__creds {
+		margin-top: 3rem; padding-top: 2rem;
+		gap: 0.85rem 2rem; font-size: 0.6rem; letter-spacing: 0.18em;
+	}
+	.dgl-hero__creds span + span::before { left: -1.05rem; }
+	.dgl-hero__scroll { display: none; }
+}
+
+/* ============================================================
+   HERO ACTIONS STRIP
+   ============================================================ */
+.hero-actions {
+	background: var(--dgl-cream);
+	border-bottom: 1px solid var(--dgl-border);
+	position: relative; z-index: 5;
+}
+.hero-actions__wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-md); }
+.hero-actions__intro { text-align: center; padding: 1.75rem 0 0.5rem; }
+.hero-actions__label {
+	font-size: 0.75rem; font-weight: 700;
+	letter-spacing: 0.2em; text-transform: uppercase;
+	color: var(--dgl-teal);
+	display: block; margin-bottom: 0.3rem;
+}
+.hero-actions__headline {
+	font-family: var(--font-display);
+	font-size: 1.5rem; font-weight: 600;
+	color: var(--dgl-ink); line-height: 1.25;
+	margin: 0;
+}
+.hero-actions__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	padding: 1.25rem 0 0;
+}
+@media (max-width: 768px) {
+	.hero-actions__grid { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.25rem 0 0; }
+}
+.hero-action {
+	display: flex; align-items: center;
+	gap: 1rem; padding: 1.25rem 1.5rem;
+	text-decoration: none; color: var(--dgl-ink);
+	border-right: 1px solid var(--dgl-border);
+	transition: background 0.2s ease;
+}
+.hero-action:last-child { border-right: none; }
+@media (max-width: 768px) {
+	.hero-action { border-right: none; border-bottom: 1px solid var(--dgl-border); padding: 1.1rem 0.5rem; }
+	.hero-action:last-child { border-bottom: none; }
+}
+.hero-action:hover { background: rgba(204,168,120,0.04); }
+.hero-action:hover .hero-action__icon-wrap { background: var(--dgl-yellow-rich); transform: scale(1.05); }
+.hero-action:hover .hero-action__icon-wrap svg { stroke: var(--dgl-white); }
+.hero-action:hover .hero-action__label { color: var(--dgl-yellow-rich); }
+.hero-action:hover .hero-action__arrow { transform: translateX(4px); color: var(--dgl-yellow-rich); }
+.hero-action__icon-wrap {
+	width: 52px; height: 52px;
+	border-radius: 50%;
+	background: var(--dgl-teal);
+	display: flex; align-items: center; justify-content: center;
+	flex-shrink: 0;
+	transition: all 0.2s ease;
+}
+.hero-action__icon-wrap svg {
+	width: 22px; height: 22px;
+	stroke: var(--dgl-yellow);
+	fill: none; stroke-width: 2;
+	transition: stroke 0.2s ease;
+}
+.hero-action__text { flex: 1; min-width: 0; }
+.hero-action__label {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 1.05rem; font-weight: 600;
+	color: var(--dgl-ink); line-height: 1.25;
+	margin-bottom: 0.15rem;
+	transition: color 0.2s ease;
+}
+.hero-action__detail {
+	display: block;
+	font-size: 0.82rem;
+	color: var(--dgl-body); line-height: 1.4;
+}
+.hero-action__detail strong { color: var(--dgl-teal); font-weight: 700; }
+.hero-action__arrow {
+	color: var(--dgl-teal);
+	font-size: 1.3rem;
+	transition: transform 0.2s ease, color 0.2s ease;
+	flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     HERO
+     ════════════════════════════════════════════════════════ -->
+<section class="dgl-hero">
+
+	<div class="dgl-hero__media">
+		<video autoplay muted loop playsinline poster="Deandra-Hompage-M-poster.jpg">
+			<source src="Deandra-Hompage-M.mp4" type="video/mp4">
+		</video>
+	</div>
+
+	<div class="dgl-hero__overlay"></div>
+
+	<div class="dgl-hero__inner">
+
+		<span class="dgl-hero__eyebrow">Texas DWI &amp; Criminal Defense</span>
+
+		<h1 class="dgl-hero__title">
+			Texas Criminal &amp; DWI
+			<em>Defense Lawyers</em>
+		</h1>
+
+		<p class="dgl-hero__subtitle">
+			Board-certified defense across six Texas offices. Three decades of trial work, forensic science training, and a record that speaks for itself.
+		</p>
+
+		<div class="dgl-hero__ctas">
+			<a href="#form" class="dgl-hero__btn dgl-hero__btn--primary">
+				Schedule a Free Case Review
+				<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+			</a>
+			<a href="tel:+12149494295" class="dgl-hero__btn dgl-hero__btn--ghost">
+				Call (214) 949-4295
+			</a>
+		</div>
+
+		<div class="dgl-hero__creds">
+			<span>Board Certified</span>
+			<span>ACS-CHAL Forensic</span>
+			<span>NCDD Member</span>
+			<span>30+ Years</span>
+			<span>500+ Trials</span>
+		</div>
+
+	</div>
+
+	<a href="#below" class="dgl-hero__scroll" aria-label="Scroll down">
+		<span>Scroll</span>
+		<span class="dgl-hero__scroll-line"></span>
+	</a>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     HERO ACTIONS STRIP
+     ════════════════════════════════════════════════════════ -->
+<section class="hero-actions" id="below">
+	<div class="hero-actions__wrap">
+
+		<div class="hero-actions__intro">
+			<span class="hero-actions__label">To Get a Free Case Evaluation</span>
+			<h2 class="hero-actions__headline">Three ways to reach us, pick whichever is easiest.</h2>
+		</div>
+
+		<div class="hero-actions__grid">
+
+			<a href="tel:+12149494295" class="hero-action">
+				<div class="hero-action__icon-wrap">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+				</div>
+				<div class="hero-action__text">
+					<span class="hero-action__label">Call Us</span>
+					<span class="hero-action__detail"><strong>(214) 949-4295</strong> &middot; Tap to call &middot; 24/7</span>
+				</div>
+				<span class="hero-action__arrow" aria-hidden="true">&rarr;</span>
+			</a>
+
+			<a href="/schedule-an-appointment/" class="hero-action">
+				<div class="hero-action__icon-wrap">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+				</div>
+				<div class="hero-action__text">
+					<span class="hero-action__label">Schedule an Appointment</span>
+					<span class="hero-action__detail">Pick a time that works for you</span>
+				</div>
+				<span class="hero-action__arrow" aria-hidden="true">&rarr;</span>
+			</a>
+
+			<a href="/contact-us/" class="hero-action">
+				<div class="hero-action__icon-wrap">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+				</div>
+				<div class="hero-action__text">
+					<span class="hero-action__label">Contact Us</span>
+					<span class="hero-action__detail">Send a message &middot; We reply within 1 hour</span>
+				</div>
+				<span class="hero-action__arrow" aria-hidden="true">&rarr;</span>
+			</a>
+
+		</div>
+	</div>
+</section>
+
+</body>
+</html>

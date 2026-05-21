@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deandra Grant Law — Frequently Asked Questions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────────────────
+   DGL Tokens
+   ───────────────────────────────────────────────────────── */
+:root {
+	--dgl-teal:        #1a3566;
+	--dgl-teal-deep:   #122547;
+	--dgl-teal-darker: #0a1f3d;
+	--dgl-teal-tint:   #eaf0fa;
+
+	--dgl-yellow:      #cca878;
+	--dgl-yellow-rich: #b08e5e;
+	--dgl-yellow-light:#e0c290;
+
+	--dgl-ink:         #1a1a1a;
+	--dgl-ink-soft:    #3a3a3a;
+	--dgl-body:        #4a4a4a;
+	--dgl-gray:        #7a7a7a;
+	--dgl-white:       #ffffff;
+	--dgl-cream:       #fbf8f0;
+	--dgl-border:      #e8ddc5;
+	--dgl-border-soft: #f2e9d6;
+
+	--font-display: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+	--font-body:    'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+	--step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+	--step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.1rem);
+	--step-1:  clamp(1.15rem, 1.1rem + 0.25vw, 1.3rem);
+	--step-2:  clamp(1.5rem, 1.4rem + 0.5vw, 1.85rem);
+	--step-3:  clamp(2rem, 1.8rem + 1vw, 2.75rem);
+	--step-4:  clamp(2.5rem, 2.1rem + 2vw, 4.25rem);
+
+	--dgl-red:         #1a3566;
+	--dgl-red-hover:   #122547;
+
+	--wrap: 1280px;
+
+	--radius:      20px;
+	--radius-lg:   35px;
+	--radius-pill: 99px;
+
+	--space-md:  1.5rem;
+	--space-xl:  4rem;
+	--space-2xl: 6rem;
+}
+
+* { box-sizing: border-box; }
+html, body {
+	margin: 0; padding: 0;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: 1.7;
+	color: var(--dgl-body);
+	background: var(--dgl-white);
+	-webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   SHARED SECTION HEADER + BUTTON STYLES
+   ============================================================ */
+.section-eyebrow {
+	display: block;
+	font-size: 0.75rem; font-weight: 700;
+	letter-spacing: 0.2em; text-transform: uppercase;
+	color: var(--dgl-red);
+	margin-bottom: 0.75rem;
+}
+.section-heading {
+	font-family: var(--font-display);
+	font-size: var(--step-3);
+	font-weight: 600;
+	color: var(--dgl-ink);
+	line-height: 1.2;
+	margin: 0 0 0.75rem;
+	position: relative;
+}
+.section-heading::after {
+	content: "";
+	display: block;
+	width: 60px; height: 4px;
+	background: var(--dgl-yellow);
+	border-radius: 2px;
+	margin-top: 0.75rem;
+}
+.section-intro {
+	font-size: var(--step-1);
+	color: var(--dgl-body);
+	max-width: 720px;
+	margin: 0;
+	line-height: 1.7;
+}
+
+.btn {
+	display: inline-block;
+	padding: 0.85rem 1.75rem;
+	border-radius: var(--radius-pill);
+	font-family: var(--font-body);
+	font-weight: 700;
+	font-size: 0.85rem;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: all 0.2s ease;
+	border: none;
+	cursor: pointer;
+}
+.btn--teal { background: var(--dgl-teal); color: var(--dgl-white); transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+.btn--teal:hover { background: var(--dgl-yellow); color: var(--dgl-ink); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(204,168,120,0.35); }
+
+/* ============================================================
+   FAQ — light section, sticky intro + JS-free accordion
+   ============================================================ */
+.faq-section {
+	background: var(--dgl-cream);
+	padding: var(--space-2xl) 0;
+	position: relative;
+	overflow: hidden;
+}
+.faq-section::before {
+	content: "";
+	position: absolute;
+	top: -200px; right: -200px;
+	width: 600px; height: 600px;
+	background: radial-gradient(circle, rgba(204,168,120,0.08) 0%, transparent 70%);
+	pointer-events: none;
+}
+.faq-section::after {
+	content: "";
+	position: absolute;
+	bottom: -250px; left: -250px;
+	width: 700px; height: 700px;
+	background: radial-gradient(circle, rgba(26,53,102,0.05) 0%, transparent 70%);
+	pointer-events: none;
+}
+.faq-section__wrap {
+	max-width: var(--wrap);
+	margin: 0 auto;
+	padding: 0 var(--space-md);
+	position: relative;
+	z-index: 1;
+}
+
+.faq-layout {
+	display: grid;
+	grid-template-columns: 0.85fr 1.15fr;
+	gap: 4rem;
+	align-items: start;
+}
+@media (max-width: 900px) {
+	.faq-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+/* ── Left intro column (sticky on desktop) ── */
+.faq-intro {
+	position: sticky;
+	top: 2rem;
+}
+@media (max-width: 900px) {
+	.faq-intro { position: static; }
+}
+.faq-intro .section-heading { margin-bottom: 1.25rem; }
+.faq-intro .section-intro { margin-bottom: 2rem; }
+
+/* Help card under the intro */
+.faq-help {
+	background: var(--dgl-teal);
+	color: var(--dgl-white);
+	border-radius: var(--radius);
+	padding: 2rem 1.85rem;
+	position: relative;
+	overflow: hidden;
+}
+.faq-help::before {
+	content: "";
+	position: absolute;
+	top: -60px; right: -60px;
+	width: 200px; height: 200px;
+	background: radial-gradient(circle, rgba(204,168,120,0.18) 0%, transparent 70%);
+	pointer-events: none;
+}
+.faq-help__icon {
+	width: 48px; height: 48px;
+	border-radius: 12px;
+	background: rgba(204,168,120,0.18);
+	border: 1px solid rgba(204,168,120,0.4);
+	display: flex; align-items: center; justify-content: center;
+	margin-bottom: 1.1rem;
+	color: var(--dgl-yellow-light);
+}
+.faq-help__icon svg {
+	width: 24px; height: 24px;
+	fill: none; stroke: currentColor;
+	stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.faq-help__title {
+	font-family: var(--font-display);
+	font-size: 1.4rem; font-weight: 600;
+	color: var(--dgl-white);
+	line-height: 1.25;
+	margin: 0 0 0.6rem;
+}
+.faq-help__text {
+	font-size: 0.92rem;
+	color: rgba(255,255,255,0.78);
+	line-height: 1.6;
+	margin: 0 0 1.5rem;
+}
+.faq-help__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+	align-items: center;
+}
+.faq-help__phone {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 1.15rem;
+	color: var(--dgl-yellow-light);
+	transition: color 0.2s ease;
+}
+.faq-help__phone:hover { color: var(--dgl-yellow); }
+.faq-help__phone svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* ── Right accordion column ── */
+.faq-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.faq-item {
+	background: var(--dgl-white);
+	border: 1px solid var(--dgl-border);
+	border-radius: var(--radius);
+	overflow: hidden;
+	transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.faq-item[open] {
+	border-color: var(--dgl-yellow);
+	box-shadow: 0 14px 34px -18px rgba(10,31,61,0.25);
+}
+.faq-item:hover { border-color: var(--dgl-yellow); }
+
+.faq-item__q {
+	list-style: none;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem;
+	padding: 1.4rem 1.65rem;
+	font-family: var(--font-display);
+	font-size: 1.12rem;
+	font-weight: 600;
+	color: var(--dgl-teal);
+	line-height: 1.35;
+	transition: color 0.2s ease;
+}
+.faq-item__q::-webkit-details-marker { display: none; }
+.faq-item__q:hover { color: var(--dgl-teal-deep); }
+.faq-item__q:focus-visible {
+	outline: 2px solid var(--dgl-yellow);
+	outline-offset: -2px;
+	border-radius: var(--radius);
+}
+
+/* +/- indicator */
+.faq-item__icon {
+	position: relative;
+	flex-shrink: 0;
+	width: 30px; height: 30px;
+	border-radius: 50%;
+	background: var(--dgl-teal-tint);
+	border: 1px solid var(--dgl-border);
+	transition: background 0.25s ease, border-color 0.25s ease, transform 0.3s ease;
+}
+.faq-item__icon::before,
+.faq-item__icon::after {
+	content: "";
+	position: absolute;
+	top: 50%; left: 50%;
+	width: 12px; height: 2px;
+	background: var(--dgl-teal);
+	border-radius: 2px;
+	transform: translate(-50%, -50%);
+	transition: transform 0.3s ease, background 0.25s ease;
+}
+.faq-item__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-item[open] .faq-item__icon {
+	background: var(--dgl-yellow);
+	border-color: var(--dgl-yellow-rich);
+	transform: rotate(180deg);
+}
+.faq-item[open] .faq-item__icon::before,
+.faq-item[open] .faq-item__icon::after { background: var(--dgl-teal-darker); }
+.faq-item[open] .faq-item__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+.faq-item__a {
+	padding: 0 1.65rem 1.5rem;
+	font-size: 0.95rem;
+	color: var(--dgl-body);
+	line-height: 1.7;
+}
+.faq-item__a p { margin: 0 0 0.85rem; }
+.faq-item__a p:last-child { margin-bottom: 0; }
+.faq-item__a strong { color: var(--dgl-ink-soft); font-weight: 700; }
+
+/* gentle reveal animation */
+.faq-item[open] .faq-item__a {
+	animation: faq-reveal 0.3s ease;
+}
+@keyframes faq-reveal {
+	from { opacity: 0; transform: translateY(-6px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.faq-item[open] .faq-item__a { animation: none; }
+	.faq-item__icon, .faq-item__icon::before, .faq-item__icon::after { transition: none; }
+}
+
+@media (max-width: 600px) {
+	.faq-item__q { padding: 1.2rem 1.25rem; font-size: 1.02rem; gap: 0.9rem; }
+	.faq-item__a { padding: 0 1.25rem 1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ FAQ ════════════════ -->
+<section class="faq-section" id="faq" aria-labelledby="faq-heading">
+	<div class="faq-section__wrap">
+		<div class="faq-layout">
+
+			<!-- Left: intro + help card -->
+			<div class="faq-intro">
+				<span class="section-eyebrow">Common Questions</span>
+				<h2 id="faq-heading" class="section-heading">Frequently Asked&nbsp;Questions</h2>
+				<p class="section-intro">Straight answers to the questions we hear most from people facing a DWI or criminal charge in Texas. If yours isn&rsquo;t here, just ask &mdash; we answer every call.</p>
+
+				<div class="faq-help">
+					<div class="faq-help__icon">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+					</div>
+					<h3 class="faq-help__title">Still have a question?</h3>
+					<p class="faq-help__text">Every case is different. Tell us what happened and we&rsquo;ll walk you through your options &mdash; free, confidential, no obligation.</p>
+					<div class="faq-help__actions">
+						<a href="/contact-us/" class="btn btn--teal" style="background:var(--dgl-yellow); color:var(--dgl-ink);">Request a Consultation</a>
+						<a href="tel:+12149494295" class="faq-help__phone">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+							(214) 949-4295
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Right: accordion -->
+			<div class="faq-list">
+
+				<details class="faq-item" open>
+					<summary class="faq-item__q">
+						What should I do right after a DWI arrest in Texas?
+						<span class="faq-item__icon" aria-hidden="true"></span>
+					</summary>
+					<div class="faq-item__a">
+						<p>Stay calm and say as little as possible beyond identifying yourself. You have the right to remain silent and the right to an attorney &mdash; use both.</p>
+						<p>One time-sensitive issue: if your license was confiscated, you generally have only <strong>15 days</strong> to request an ALR hearing to protect your driving privileges. Contact a lawyer quickly so that deadline isn&rsquo;t missed.</p>
+					</div>
+				</details>
+
+				<details class="faq-item">
+					<summary class="faq-item__q">
+						Can I refuse a breath or blood test?
+						<span class="faq-item__icon" aria-hidden="true"></span>
+					</summary>
+					<div class="faq-item__a">
+						<p>You can refuse, but under Texas&rsquo;s implied-consent law a refusal carries an automatic license suspension and can be mentioned at trial. In many cases officers also obtain a warrant for a blood draw after a refusal.</p>
+						<p>Refusal isn&rsquo;t the end of your case &mdash; the science behind how a sample was collected, stored, and analyzed can often be challenged.</p>
+					</div>
+				</details>
+
+				<details class="faq-item">
+					<summary class="faq-item__q">
+						Will I lose my driver&rsquo;s license?
+						<span class="faq-item__icon" aria-hidden="true"></span>
+					</summary>
+					<div class="faq-item__a">
+						<p>Not automatically. A DWI arrest triggers a separate civil license case (the ALR) that runs apart from the criminal charge. Requesting a hearing within the deadline keeps your license valid while the case is pending and gives us a chance to fight the suspension.</p>
+					</div>
+				</details>
+
+				<details class="faq-item">
+					<summary class="faq-item__q">
+						How much does a DWI defense cost?
+						<span class="faq-item__icon" aria-hidden="true"></span>
+					</summary>
+					<div class="faq-item__a">
+						<p>Fees depend on the charge, the county, and whether the case goes to trial. We&rsquo;re transparent about cost from the start and offer flat fees in most cases so there are no surprises. We&rsquo;ll quote you during your consultation.</p>
+					</div>
+				</details>
+
+				<details class="faq-item">
+					<summary class="faq-item__q">
+						What makes Deandra Grant Law different?
+						<span class="faq-item__icon" aria-hidden="true"></span>
+					</summary>
+					<div class="faq-item__a">
+						<p>Our founder holds a master&rsquo;s degree in pharmaceutical science, and our attorneys train in the forensic science behind breath and blood testing. We don&rsquo;t just argue the law &mdash; we understand the chemistry, the machines, and where they fail.</p>
+					</div>
+				</details>
+
+				<details class="faq-item">
+					<summary class="faq-item__q">
+						Do you handle cases outside DWI?
+						<span class="faq-item__icon" aria-hidden="true"></span>
+					</summary>
+					<div class="faq-item__a">
+						<p>Yes. Alongside DWI, we defend a full range of state and federal criminal matters &mdash; drug charges, assault and family-violence allegations, theft, and more &mdash; across our North and Central Texas offices.</p>
+					</div>
+				</details>
+
+			</div>
+
+		</div>
+	</div>
+</section>
+
+</body>
+</html>

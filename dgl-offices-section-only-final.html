@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deandra Grant Law — Texas Office Locations</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────────────────
+   DGL Tokens
+   ───────────────────────────────────────────────────────── */
+:root {
+	--dgl-teal:        #1a3566;
+	--dgl-teal-deep:   #122547;
+	--dgl-teal-darker: #0a1f3d;
+	--dgl-teal-tint:   #eaf0fa;
+
+	--dgl-yellow:      #cca878;
+	--dgl-yellow-rich: #b08e5e;
+	--dgl-yellow-light:#e0c290;
+
+	--dgl-ink:         #1a1a1a;
+	--dgl-ink-soft:    #3a3a3a;
+	--dgl-body:        #4a4a4a;
+	--dgl-gray:        #7a7a7a;
+	--dgl-white:       #ffffff;
+	--dgl-cream:       #fbf8f0;
+	--dgl-border:      #e8ddc5;
+	--dgl-border-soft: #f2e9d6;
+
+	--font-display: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+	--font-body:    'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+	--step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+	--step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.1rem);
+	--step-1:  clamp(1.15rem, 1.1rem + 0.25vw, 1.3rem);
+	--step-2:  clamp(1.5rem, 1.4rem + 0.5vw, 1.85rem);
+	--step-3:  clamp(2rem, 1.8rem + 1vw, 2.75rem);
+	--step-4:  clamp(2.5rem, 2.1rem + 2vw, 4.25rem);
+
+	--dgl-red:         #1a3566;
+	--dgl-red-hover:   #122547;
+
+	--wrap: 1280px;
+
+	--radius:      20px;
+	--radius-lg:   35px;
+	--radius-pill: 99px;
+
+	--space-md:  1.5rem;
+	--space-xl:  4rem;
+	--space-2xl: 6rem;
+}
+
+* { box-sizing: border-box; }
+html, body {
+	margin: 0; padding: 0;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: 1.7;
+	color: var(--dgl-body);
+	background: var(--dgl-white);
+	-webkit-font-smoothing: antialiased;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   SHARED SECTION HEADER STYLES
+   ============================================================ */
+.section-eyebrow {
+	display: block;
+	font-size: 0.75rem; font-weight: 700;
+	letter-spacing: 0.2em; text-transform: uppercase;
+	color: var(--dgl-red);
+	margin-bottom: 0.75rem;
+}
+.section-heading {
+	font-family: var(--font-display);
+	font-size: var(--step-3);
+	font-weight: 600;
+	color: var(--dgl-ink);
+	line-height: 1.2;
+	margin: 0 0 0.75rem;
+	position: relative;
+}
+.section-heading::after {
+	content: "";
+	display: block;
+	width: 60px; height: 4px;
+	background: var(--dgl-yellow);
+	border-radius: 2px;
+	margin-top: 0.75rem;
+}
+.section-heading--center { text-align: center; }
+.section-heading--center::after { margin-left: auto; margin-right: auto; }
+
+.section-intro {
+	font-size: var(--step-1);
+	color: var(--dgl-body);
+	max-width: 720px;
+	margin: 0 0 2.5rem;
+	line-height: 1.7;
+}
+.section-intro--center { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* ============================================================
+   SHARED BUTTON STYLES
+   ============================================================ */
+.btn {
+	display: inline-block;
+	padding: 0.85rem 1.75rem;
+	border-radius: var(--radius-pill);
+	font-family: var(--font-body);
+	font-weight: 700;
+	font-size: 0.85rem;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: all 0.2s ease;
+	border: none;
+	cursor: pointer;
+}
+.btn--teal { background: var(--dgl-teal); color: var(--dgl-white); transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+.btn--teal:hover { background: var(--dgl-yellow); color: var(--dgl-ink); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(204,168,120,0.35); }
+.btn--outline { background: transparent; color: var(--dgl-teal); border: 2px solid var(--dgl-teal); padding: 0.75rem 1.55rem; }
+.btn--outline:hover { background: var(--dgl-teal); color: var(--dgl-white); }
+
+/* ============================================================
+   OFFICES
+   ============================================================ */
+.offices-section { background: var(--dgl-white); padding: var(--space-2xl) 0; }
+.offices-section__wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-md); }
+.offices-section__header { text-align: center; margin-bottom: 3rem; }
+.offices-section__header .section-eyebrow { text-align: center; }
+.offices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+@media (max-width: 960px) { .offices-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .offices-grid { grid-template-columns: 1fr; } }
+.office {
+	background: var(--dgl-white);
+	border: 1px solid var(--dgl-border);
+	border-radius: var(--radius);
+	overflow: hidden;
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+	display: flex; flex-direction: column;
+}
+.office:hover {
+	transform: translateY(-3px);
+	border-color: var(--dgl-teal);
+	box-shadow: 0 10px 24px rgba(26,53,102,0.1);
+}
+.office__map {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	background: var(--dgl-teal-tint);
+	overflow: hidden;
+}
+.office__map iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%; height: 100%;
+	border: 0;
+}
+.office__city-tag {
+	position: absolute;
+	top: 1rem; left: 1rem;
+	z-index: 2;
+	background: var(--dgl-white);
+	color: var(--dgl-teal);
+	font-size: 0.7rem; font-weight: 700;
+	letter-spacing: 0.1em; text-transform: uppercase;
+	padding: 0.4rem 0.85rem;
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--dgl-border);
+}
+.office__body {
+	padding: 1.5rem 1.5rem 1.75rem;
+	display: flex; flex-direction: column;
+	flex: 1;
+}
+.office__name {
+	font-family: var(--font-display);
+	font-size: 1.25rem; font-weight: 600;
+	color: var(--dgl-ink);
+	margin-bottom: 0.5rem;
+	line-height: 1.25;
+}
+.office__address {
+	font-size: 0.9rem;
+	color: var(--dgl-body);
+	line-height: 1.55;
+	margin-bottom: 1rem;
+	font-style: normal;
+}
+.office__address strong {
+	color: var(--dgl-ink);
+	font-weight: 600;
+	display: block;
+}
+.office__meta {
+	display: flex; flex-direction: column;
+	gap: 0.4rem;
+	padding: 0.85rem 0;
+	border-top: 1px solid var(--dgl-border-soft);
+	border-bottom: 1px solid var(--dgl-border-soft);
+	margin-bottom: 1.25rem;
+}
+.office__meta-row {
+	display: flex; align-items: center;
+	gap: 0.5rem;
+	font-size: 0.85rem;
+}
+.office__meta-row svg {
+	width: 16px; height: 16px;
+	flex-shrink: 0;
+	color: var(--dgl-teal);
+}
+.office__meta-row a {
+	color: var(--dgl-ink-soft);
+	text-decoration: none;
+	font-weight: 500;
+}
+.office__meta-row a:hover { color: var(--dgl-teal); }
+.office__phone {
+	font-family: var(--font-display);
+	font-weight: 700;
+	color: var(--dgl-red) !important;
+	font-size: 0.95rem !important;
+}
+.office__cta { display: flex; gap: 0.5rem; margin-top: auto; }
+.office__cta .btn {
+	flex: 1; text-align: center;
+	font-size: 0.75rem;
+	padding: 0.65rem 0.5rem;
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ OFFICES ════════════════ -->
+<section class="offices-section">
+	<div class="offices-section__wrap">
+		<div class="offices-section__header">
+			<span class="section-eyebrow">Local Defense, Six Texas Markets</span>
+			<h2 class="section-heading section-heading--center">Defending DWI Cases Across Texas</h2>
+			<p class="section-intro section-intro--center">We represent clients throughout North and Central Texas. Each office is staffed by attorneys familiar with the local courts, prosecutors, and law enforcement agencies in that jurisdiction.</p>
+		</div>
+
+		<div class="offices-grid">
+
+			<article class="office">
+				<div class="office__map">
+					<iframe src="https://www.google.com/maps?q=place_id:&cid=15466504471993517460&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Dallas Office Map"></iframe>
+					<span class="office__city-tag">Dallas</span>
+				</div>
+				<div class="office__body">
+					<h3 class="office__name">Dallas Office</h3>
+					<address class="office__address">
+						<strong>3300 Oak Lawn</strong>
+						Suite 700<br>
+						Dallas, TX 75219
+					</address>
+					<div class="office__meta">
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+							<a href="tel:+12149494295" class="office__phone">(214) 949-4295</a>
+						</div>
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"></circle><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8z"></path></svg>
+							<a href="https://www.google.com/maps/place/?cid=15466504471993517460" target="_blank" rel="noopener">Get Directions</a>
+						</div>
+					</div>
+					<div class="office__cta">
+						<a href="/dallas-dwi-and-criminal-defense-lawyers/" class="btn btn--teal">Office Details</a>
+						<a href="tel:+12149494295" class="btn btn--outline">Call</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="office">
+				<div class="office__map">
+					<iframe src="https://www.google.com/maps?q=place_id:&cid=2932987123625310349&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Fort Worth Office Map"></iframe>
+					<span class="office__city-tag">Fort Worth</span>
+				</div>
+				<div class="office__body">
+					<h3 class="office__name">Fort Worth Office</h3>
+					<address class="office__address">
+						<strong>4500 Airport Freeway</strong>
+						Suite 101<br>
+						Fort Worth, TX 76117
+					</address>
+					<div class="office__meta">
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+							<a href="tel:+12149494295" class="office__phone">(214) 949-4295</a>
+						</div>
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"></circle><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8z"></path></svg>
+							<a href="https://www.google.com/maps/place/?cid=2932987123625310349" target="_blank" rel="noopener">Get Directions</a>
+						</div>
+					</div>
+					<div class="office__cta">
+						<a href="/fort-worth-dwi-and-criminal-defense-lawyers/" class="btn btn--teal">Office Details</a>
+						<a href="tel:+12149494295" class="btn btn--outline">Call</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="office">
+				<div class="office__map">
+					<iframe src="https://www.google.com/maps?q=place_id:&cid=2342370793127818105&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Allen Office Map"></iframe>
+					<span class="office__city-tag">Allen</span>
+				</div>
+				<div class="office__body">
+					<h3 class="office__name">Allen Office</h3>
+					<address class="office__address">
+						<strong>1333 W. McDermott Drive</strong>
+						Suite 180<br>
+						Allen, TX 75013
+					</address>
+					<div class="office__meta">
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+							<a href="tel:+12149494295" class="office__phone">(214) 949-4295</a>
+						</div>
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"></circle><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8z"></path></svg>
+							<a href="https://www.google.com/maps/place/?cid=2342370793127818105" target="_blank" rel="noopener">Get Directions</a>
+						</div>
+					</div>
+					<div class="office__cta">
+						<a href="/allen-dwi-and-criminal-defense-lawyers/" class="btn btn--teal">Office Details</a>
+						<a href="tel:+12149494295" class="btn btn--outline">Call</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="office">
+				<div class="office__map">
+					<iframe src="https://www.google.com/maps?q=place_id:&cid=8503370144266904961&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Denton Office Map"></iframe>
+					<span class="office__city-tag">Denton</span>
+				</div>
+				<div class="office__body">
+					<h3 class="office__name">Denton Office</h3>
+					<address class="office__address">
+						<strong>1317 E McKinney Street</strong>
+						Suite 101A<br>
+						Denton, TX 76209
+					</address>
+					<div class="office__meta">
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+							<a href="tel:+19406005536" class="office__phone">(940) 600-5536</a>
+						</div>
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"></circle><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8z"></path></svg>
+							<a href="https://www.google.com/maps/place/?cid=8503370144266904961" target="_blank" rel="noopener">Get Directions</a>
+						</div>
+					</div>
+					<div class="office__cta">
+						<a href="/denton-dwi-and-criminal-defense-lawyers/" class="btn btn--teal">Office Details</a>
+						<a href="tel:+19406005536" class="btn btn--outline">Call</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="office">
+				<div class="office__map">
+					<iframe src="https://www.google.com/maps?q=place_id:&cid=43670402628815882&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Waco Office Map"></iframe>
+					<span class="office__city-tag">Waco</span>
+				</div>
+				<div class="office__body">
+					<h3 class="office__name">Waco Office</h3>
+					<address class="office__address">
+						<strong>Woolworth Office Building, 605 Austin Ave.</strong>
+						Suite 5<br>
+						Waco, TX 76701
+					</address>
+					<div class="office__meta">
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+							<a href="tel:+12149494295" class="office__phone">(214) 949-4295</a>
+						</div>
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"></circle><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8z"></path></svg>
+							<a href="https://www.google.com/maps/place/?cid=43670402628815882" target="_blank" rel="noopener">Get Directions</a>
+						</div>
+					</div>
+					<div class="office__cta">
+						<a href="/waco-dwi-and-criminal-defense-lawyers/" class="btn btn--teal">Office Details</a>
+						<a href="tel:+12149494295" class="btn btn--outline">Call</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="office">
+				<div class="office__map">
+					<iframe src="https://maps.google.com/maps?q=1101+Ridge+Road+Suite+201+Rockwall+TX+75087&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Rockwall Office Map"></iframe>
+					<span class="office__city-tag">Rockwall</span>
+				</div>
+				<div class="office__body">
+					<h3 class="office__name">Rockwall Office</h3>
+					<address class="office__address">
+						<strong>1101 Ridge Road</strong>
+						Suite 201<br>
+						Rockwall, TX 75087
+					</address>
+					<div class="office__meta">
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+							<a href="tel:+12149494295" class="office__phone">(214) 949-4295</a>
+						</div>
+						<div class="office__meta-row">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"></circle><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8z"></path></svg>
+							<a href="https://maps.google.com/?q=1101+Ridge+Road+Suite+201+Rockwall+TX+75087" target="_blank" rel="noopener">Get Directions</a>
+						</div>
+					</div>
+					<div class="office__cta">
+						<a href="/rockwall-criminal-defense-lawyers/" class="btn btn--teal">Office Details</a>
+						<a href="tel:+12149494295" class="btn btn--outline">Call</a>
+					</div>
+				</div>
+			</article>
+
+		</div>
+	</div>
+</section>
+
+</body>
+</html>

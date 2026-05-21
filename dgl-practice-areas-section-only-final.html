@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deandra Grant Law — Practice Areas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────────────────
+   DGL Tokens
+   ───────────────────────────────────────────────────────── */
+:root {
+	--dgl-teal:        #1a3566;
+	--dgl-teal-deep:   #122547;
+	--dgl-teal-darker: #0a1f3d;
+	--dgl-teal-tint:   #eaf0fa;
+
+	--dgl-yellow:      #cca878;
+	--dgl-yellow-rich: #b08e5e;
+	--dgl-yellow-light:#e0c290;
+
+	--dgl-ink:         #1a1a1a;
+	--dgl-ink-soft:    #3a3a3a;
+	--dgl-body:        #4a4a4a;
+	--dgl-gray:        #7a7a7a;
+	--dgl-white:       #ffffff;
+	--dgl-cream:       #fbf8f0;
+	--dgl-border:      #e8ddc5;
+	--dgl-border-soft: #f2e9d6;
+
+	--font-display: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+	--font-body:    'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+	--step-0: clamp(1rem, 0.97rem + 0.15vw, 1.1rem);
+	--step-1: clamp(1.15rem, 1.1rem + 0.25vw, 1.3rem);
+	--step-2: clamp(1.5rem, 1.4rem + 0.5vw, 1.85rem);
+	--step-3: clamp(2rem, 1.8rem + 1vw, 2.75rem);
+
+	--wrap: 1280px;
+
+	--radius:      20px;
+	--radius-lg:   35px;
+	--radius-pill: 99px;
+
+	--space-md:  1.5rem;
+	--space-2xl: 6rem;
+}
+
+* { box-sizing: border-box; }
+html, body {
+	margin: 0; padding: 0;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: 1.7;
+	color: var(--dgl-body);
+	background: var(--dgl-teal-darker);
+	-webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   PRACTICE AREA NAVIGATION
+   ============================================================ */
+.practice-nav {
+	background: var(--dgl-teal-darker);
+	padding: var(--space-2xl) 0;
+	position: relative;
+	overflow: hidden;
+}
+.practice-nav::before {
+	content: "";
+	position: absolute;
+	top: -200px; left: 20%;
+	width: 600px; height: 600px;
+	background: radial-gradient(circle, rgba(204,168,120,0.07) 0%, transparent 65%);
+	pointer-events: none;
+}
+.practice-nav::after {
+	content: "";
+	position: absolute;
+	bottom: -250px; right: 10%;
+	width: 700px; height: 700px;
+	background: radial-gradient(circle, rgba(26,53,102,0.6) 0%, transparent 65%);
+	pointer-events: none;
+}
+.practice-nav__wrap {
+	max-width: var(--wrap);
+	margin: 0 auto;
+	padding: 0 var(--space-md);
+	position: relative;
+	z-index: 1;
+}
+.practice-nav__header {
+	text-align: center;
+	margin-bottom: 3.5rem;
+}
+.practice-nav__eyebrow {
+	display: inline-block;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--dgl-yellow);
+	background: rgba(204,168,120,0.1);
+	border: 1px solid rgba(204,168,120,0.25);
+	border-radius: var(--radius-pill);
+	padding: 0.4rem 1rem;
+	margin-bottom: 1.25rem;
+}
+.practice-nav__heading {
+	font-family: var(--font-display);
+	font-size: var(--step-3);
+	font-weight: 600;
+	color: var(--dgl-white);
+	line-height: 1.2;
+	margin: 0 0 0.85rem;
+}
+.practice-nav__heading em {
+	font-style: italic;
+	color: var(--dgl-yellow);
+}
+.practice-nav__sub {
+	font-size: var(--step-1);
+	color: rgba(255,255,255,0.72);
+	max-width: 580px;
+	margin: 0 auto;
+	line-height: 1.65;
+}
+.practice-nav__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.5rem;
+}
+@media (max-width: 900px) {
+	.practice-nav__grid { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+.practice-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	text-decoration: none;
+	color: inherit;
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	background: rgba(255,255,255,0.04);
+	border: 1px solid rgba(255,255,255,0.09);
+	transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+	min-height: 520px;
+	cursor: pointer;
+}
+.practice-card:hover {
+	transform: translateY(-6px);
+	border-color: rgba(204,168,120,0.45);
+	box-shadow:
+		0 24px 48px rgba(0,0,0,0.35),
+		0 0 0 1px rgba(204,168,120,0.2);
+}
+.practice-card__media {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+.practice-card__media img {
+	width: 100%; height: 100%;
+	object-fit: cover;
+	object-position: center;
+	opacity: 0.22;
+	transition: opacity 0.4s ease;
+}
+.practice-card:hover .practice-card__media img {
+	opacity: 0.32;
+}
+.practice-card__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(
+		170deg,
+		rgba(10,31,61,0.6) 0%,
+		rgba(10,31,61,0.75) 45%,
+		rgba(10,31,61,0.96) 100%
+	);
+	transition: background 0.3s ease;
+}
+.practice-card:hover .practice-card__overlay {
+	background: linear-gradient(
+		170deg,
+		rgba(10,31,61,0.5) 0%,
+		rgba(10,31,61,0.7) 45%,
+		rgba(10,31,61,0.97) 100%
+	);
+}
+.practice-card::before {
+	content: "";
+	position: absolute;
+	top: 0; left: 0; right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, var(--dgl-yellow) 0%, var(--dgl-yellow-rich) 100%);
+	z-index: 3;
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.35s ease;
+}
+.practice-card:hover::before { transform: scaleX(1); }
+.practice-card__body {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 2.25rem 2rem 2rem;
+}
+.practice-card__num {
+	font-family: var(--font-display);
+	font-size: 5rem;
+	font-weight: 700;
+	color: rgba(204,168,120,0.1);
+	line-height: 1;
+	margin-bottom: -1rem;
+	letter-spacing: -0.02em;
+	transition: color 0.3s ease;
+	user-select: none;
+}
+.practice-card:hover .practice-card__num {
+	color: rgba(204,168,120,0.18);
+}
+.practice-card__icon {
+	width: 60px; height: 60px;
+	border-radius: 16px;
+	background: rgba(204,168,120,0.1);
+	border: 1px solid rgba(204,168,120,0.25);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1.5rem;
+	transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+	flex-shrink: 0;
+}
+.practice-card:hover .practice-card__icon {
+	background: var(--dgl-yellow);
+	border-color: var(--dgl-yellow);
+	transform: scale(1.05);
+}
+.practice-card__icon svg {
+	width: 28px; height: 28px;
+	stroke: var(--dgl-yellow);
+	fill: none;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: stroke 0.25s ease;
+}
+.practice-card:hover .practice-card__icon svg { stroke: var(--dgl-teal-darker); }
+.practice-card__label {
+	display: inline-block;
+	font-size: 0.65rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--dgl-yellow);
+	margin-bottom: 0.6rem;
+}
+.practice-card__title {
+	font-family: var(--font-display);
+	font-size: var(--step-2);
+	font-weight: 600;
+	color: var(--dgl-white);
+	line-height: 1.2;
+	margin: 0 0 1rem;
+	transition: color 0.2s ease;
+}
+.practice-card__desc {
+	font-size: 0.92rem;
+	color: rgba(255,255,255,0.72);
+	line-height: 1.7;
+	margin: 0 0 1.75rem;
+	flex: 1;
+	transition: color 0.2s ease;
+}
+.practice-card:hover .practice-card__desc { color: rgba(255,255,255,0.85); }
+.practice-card__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-bottom: 1.75rem;
+}
+.practice-card__tag {
+	font-size: 0.68rem;
+	font-weight: 600;
+	color: rgba(255,255,255,0.65);
+	background: rgba(255,255,255,0.06);
+	border: 1px solid rgba(255,255,255,0.1);
+	border-radius: var(--radius-pill);
+	padding: 0.28rem 0.65rem;
+	white-space: nowrap;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.practice-card:hover .practice-card__tag {
+	background: rgba(204,168,120,0.1);
+	border-color: rgba(204,168,120,0.25);
+	color: rgba(255,255,255,0.85);
+}
+.practice-card__cta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid rgba(255,255,255,0.09);
+	transition: border-color 0.2s ease;
+	margin-top: auto;
+}
+.practice-card:hover .practice-card__cta { border-color: rgba(204,168,120,0.2); }
+.practice-card__cta-text {
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--dgl-yellow);
+	transition: color 0.2s ease;
+}
+.practice-card:hover .practice-card__cta-text { color: var(--dgl-white); }
+.practice-card__cta-arrow {
+	width: 42px; height: 42px;
+	border-radius: 50%;
+	background: rgba(204,168,120,0.12);
+	border: 1px solid rgba(204,168,120,0.3);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+	flex-shrink: 0;
+}
+.practice-card:hover .practice-card__cta-arrow {
+	background: var(--dgl-yellow);
+	border-color: var(--dgl-yellow);
+	transform: translateX(3px);
+}
+.practice-card__cta-arrow svg {
+	width: 16px; height: 16px;
+	stroke: var(--dgl-yellow);
+	fill: none;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: stroke 0.25s ease;
+}
+.practice-card:hover .practice-card__cta-arrow svg { stroke: var(--dgl-teal-darker); }
+.practice-nav__footer {
+	margin-top: 2.5rem;
+	text-align: center;
+}
+.practice-nav__footer p {
+	font-size: 0.92rem;
+	color: rgba(255,255,255,0.55);
+	margin-bottom: 0.75rem;
+}
+.practice-nav__footer a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--dgl-yellow);
+	text-decoration: none;
+	border-bottom: 1px solid rgba(204,168,120,0.35);
+	padding-bottom: 0.15rem;
+	transition: color 0.2s ease, border-color 0.2s ease;
+}
+.practice-nav__footer a:hover { color: var(--dgl-white); border-color: rgba(255,255,255,0.4); }
+.practice-nav__footer a svg {
+	width: 13px; height: 13px;
+	stroke: currentColor;
+	fill: none;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+}
+@keyframes practiceCardIn {
+	from { opacity: 0; transform: translateY(24px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+.practice-card { animation: practiceCardIn 0.55s ease both; }
+.practice-card:nth-child(1) { animation-delay: 0.05s; }
+.practice-card:nth-child(2) { animation-delay: 0.15s; }
+.practice-card:nth-child(3) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     PRACTICE AREA NAVIGATION
+     ════════════════════════════════════════════════════════ -->
+<section class="practice-nav" id="practice-areas" aria-labelledby="practice-nav-heading">
+	<div class="practice-nav__wrap">
+
+		<div class="practice-nav__header">
+			<span class="practice-nav__eyebrow">What We Defend</span>
+			<h2 id="practice-nav-heading" class="practice-nav__heading">
+				Focused Exclusively on<br><em>Criminal &amp; DWI Defense</em>
+			</h2>
+			<p class="practice-nav__sub">We don&rsquo;t handle real estate closings or family law. Every attorney at this firm works on one thing &mdash; keeping people out of prison and off permanent records.</p>
+		</div>
+
+		<div class="practice-nav__grid">
+
+			<!-- Card 1: DWI -->
+			<a href="/texas-dwi-attorneys/" class="practice-card">
+				<div class="practice-card__media" aria-hidden="true">
+					<img src="https://www.texasdwisite.com/wp-content/uploads/2026/02/Intoxication-Assault-768x512-1.jpg" alt="" loading="lazy">
+				</div>
+				<div class="practice-card__overlay" aria-hidden="true"></div>
+				<div class="practice-card__body">
+					<div class="practice-card__num">01</div>
+					<div class="practice-card__icon">
+						<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path><path d="M5 3L2 6M22 6l-3-3"></path></svg>
+					</div>
+					<span class="practice-card__label">DWI Defense</span>
+					<h3 class="practice-card__title">Driving While Intoxicated</h3>
+					<p class="practice-card__desc">Texas DWI cases are built on forensic evidence &mdash; breath tests, blood draws, field sobriety tests. Every category of that evidence has known vulnerabilities. We challenge it at the level of the chemistry.</p>
+					<div class="practice-card__tags">
+						<span class="practice-card__tag">First Offense</span>
+						<span class="practice-card__tag">Felony DWI</span>
+						<span class="practice-card__tag">Intoxication Assault</span>
+						<span class="practice-card__tag">DWI with CDL</span>
+						<span class="practice-card__tag">DUID</span>
+						<span class="practice-card__tag">BWI</span>
+					</div>
+					<div class="practice-card__cta">
+						<span class="practice-card__cta-text">Explore DWI Defense</span>
+						<span class="practice-card__cta-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+					</div>
+				</div>
+			</a>
+
+			<!-- Card 2: Criminal -->
+			<a href="/texas-criminal-defense-lawyers/" class="practice-card">
+				<div class="practice-card__media" aria-hidden="true">
+					<img src="https://www.texasdwisite.com/wp-content/uploads/2025/10/ChatGPT-Image-Oct-9-2025-12_42_57-PM.png" alt="" loading="lazy">
+				</div>
+				<div class="practice-card__overlay" aria-hidden="true"></div>
+				<div class="practice-card__body">
+					<div class="practice-card__num">02</div>
+					<div class="practice-card__icon">
+						<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+					</div>
+					<span class="practice-card__label">State Crimes</span>
+					<h3 class="practice-card__title">Texas Criminal Defense</h3>
+					<p class="practice-card__desc">From drug possession to murder, our criminal defense attorneys bring forensic science training, digital evidence expertise, and decades of trial experience to the most serious charges Texas law carries.</p>
+					<div class="practice-card__tags">
+						<span class="practice-card__tag">Drug Crimes</span>
+						<span class="practice-card__tag">Assault &amp; Murder</span>
+						<span class="practice-card__tag">Sex Crimes</span>
+						<span class="practice-card__tag">Domestic Violence</span>
+						<span class="practice-card__tag">Weapons</span>
+						<span class="practice-card__tag">Theft &amp; Fraud</span>
+					</div>
+					<div class="practice-card__cta">
+						<span class="practice-card__cta-text">Explore Criminal Defense</span>
+						<span class="practice-card__cta-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+					</div>
+				</div>
+			</a>
+
+			<!-- Card 3: Federal -->
+			<a href="/texas-federal-crimes-lawyers/" class="practice-card">
+				<div class="practice-card__media" aria-hidden="true">
+					<img src="https://www.texasdwisite.com/wp-content/uploads/2026/04/How-Federal-Judges-Decide-Sentences-A-Guide-to-the-U.S.-Sentencing-Guidelines.jpeg" alt="" loading="lazy">
+				</div>
+				<div class="practice-card__overlay" aria-hidden="true"></div>
+				<div class="practice-card__body">
+					<div class="practice-card__num">03</div>
+					<div class="practice-card__icon">
+						<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21V14h6v7M3 10l9-7 9 7M2 10h20"></path></svg>
+					</div>
+					<span class="practice-card__label">Federal Crimes</span>
+					<h3 class="practice-card__title">Federal Indictments &amp; Charges</h3>
+					<p class="practice-card__desc">Federal cases run by different rules &mdash; different procedure, different sentencing guidelines, different stakes. We defend in every federal district in Texas.</p>
+					<div class="practice-card__tags">
+						<span class="practice-card__tag">Federal Drug</span>
+						<span class="practice-card__tag">Wire &amp; Mail Fraud</span>
+						<span class="practice-card__tag">Federal Sex Crimes</span>
+						<span class="practice-card__tag">RICO</span>
+						<span class="practice-card__tag">Conspiracy</span>
+					</div>
+					<div class="practice-card__cta">
+						<span class="practice-card__cta-text">Explore Federal Defense</span>
+						<span class="practice-card__cta-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+					</div>
+				</div>
+			</a>
+
+		</div>
+
+		<div class="practice-nav__footer">
+			<p>Not sure which category your case falls under?</p>
+			<a href="tel:+12149494295">Call (214) 949-4295 &mdash; We&rsquo;ll Tell You In Plain English
+				<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+			</a>
+		</div>
+
+	</div>
+</section>
+
+</body>
+</html>
